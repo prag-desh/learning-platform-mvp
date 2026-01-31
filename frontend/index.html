@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>📚 Learning Platform</h1>
+            <p class="subtitle">Complete labs and submit your work</p>
+        </header>
+
+        <!-- Lab Details Section -->
+        <div class="card">
+            <div id="loading">Loading lab details...</div>
+            
+            <div id="lab-content" style="display: none;">
+                <h2 id="lab-title"></h2>
+                <p id="lab-description"></p>
+                
+                <div class="instructions-box">
+                    <h3>📋 Instructions</h3>
+                    <ul id="instructions-list"></ul>
+                </div>
+                
+                <div class="requirements-box">
+                    <h3>✅ Requirements</h3>
+                    <ul id="requirements-list"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submission Form -->
+        <div class="card">
+            <h2>Submit Your Work</h2>
+            
+            <form id="submission-form">
+                <div class="form-group">
+                    <label for="studentName">Your Name *</label>
+                    <input type="text" id="studentName" required placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" required placeholder="your@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="submissionType">Submission Type *</label>
+                    <select id="submissionType" required>
+                        <option value="">Choose submission type</option>
+                        <option value="github">GitHub Repository Link</option>
+                        <option value="code">Code (Paste Here)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="content">Your Submission *</label>
+                    <textarea id="content" rows="6" required placeholder="If GitHub link: https://github.com/username/repo&#10;If code: Paste your complete code here"></textarea>
+                    <small class="hint">Paste your GitHub repository link OR your complete code</small>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submit-btn">Submit Lab Work</button>
+            </form>
+
+            <!-- Success Message -->
+            <div id="success-message" class="success-message" style="display: none;">
+                <h3>✅ Submission Successful!</h3>
+                <p>Your work has been submitted successfully. Great job! 🎉</p>
+                <button class="reload-btn" onclick="location.reload()">Submit Another</button>
+            </div>
+
+            <!-- Error Message -->
+            <div id="error-message" class="error-message" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
